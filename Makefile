@@ -1,4 +1,4 @@
-GOLDMANE_PROTO_VERSION=v3.32.0
+GOLDMANE_PROTO_VERSION=v3.33.0
 PROTOBUF_DEFINITIONS_DIR=proto
 PROTOBUF_GOLDMANE_FILE=goldmane.proto
 GEN_DIR=gen
@@ -15,6 +15,7 @@ TAG=0.0.1-development.1
 HELM_CHART_REGISTRY_URL=https://fredrickb.github.io/calico-flow-logs-otlphttp-exporter
 K3D_CLUSTER_NAME=calico-flow-logs
 K3D_CLUSTER_CALICO_VERSION=v3.30.4
+K3D_CLUSTER_K3S_IMAGE=rancher/k3s:v1.35.1-k3s1
 
 .PHONY : \
 clean \
@@ -147,6 +148,7 @@ install-helm-chart-from-local-dir:
 
 setup-k3d:
 	k3d cluster create $(K3D_CLUSTER_NAME)-$(K3D_CLUSTER_CALICO_VERSION) \
+		--image $(K3D_CLUSTER_K3S_IMAGE) \
 		--k3s-arg '--flannel-backend=none@server:*' \
 		--k3s-arg '--disable-network-policy@server:*' \
 		--k3s-arg '--cluster-cidr=192.168.0.0/16@server:*'

@@ -48,6 +48,7 @@ See [#Datamodel](#datamodel) for payload structure.
 | `3.30`         | >= `0.13.3`      |
 | `3.31`         | >= `0.13.3`      |
 | `3.32`         | >= `0.13.5`      |
+| `3.33`         | >= `0.14.2`      |
 
 ## Installation
 
@@ -222,7 +223,10 @@ which can be imported to view the state of flows when logs are sent to a
     ```
     127.0.0.1 goldmane
     ```
-1. (Optional, requires `docker` and `k3d`) setup k3d cluster `make setup-k3d [K3D_CLUSTER_NAME=<cluster-name>] [K3D_CLUSTER_CALICO_VERSION=<calico-version>]`
+1. (Optional, requires `docker` and `k3d`) setup k3d cluster:
+    ```
+    make setup-k3d [K3D_CLUSTER_NAME=<cluster-name>] [K3D_CLUSTER_CALICO_VERSION=<calico-version>] [K3D_CLUSTER_K3S_IMAGE=<k3s-image>]
+    ```
 1. (Optional, requires `k3d` cluster to be created) generates a kubeconfig at `~/.kube/$(K3D_CLUSTER_NAME)-$(K3D_CLUSTER_CALICO_VERSION)`:
     ```
     make create-k3d-kubeconfig [K3D_CLUSTER_NAME=<cluster-name>] [K3D_CLUSTER_CALICO_VERSION=<calico-version>]
