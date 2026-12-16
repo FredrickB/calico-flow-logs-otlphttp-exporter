@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.11] - 2026-12-16
+
+### Changes
+
+Upgrade container image to `0.14.2`.
+
 ## [0.12.10] - 2026-08-07
 
 ### Changes
