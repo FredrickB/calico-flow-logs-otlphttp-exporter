@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.14.2] - 2026-12-16
+
+### Changes
+
+Bump deps. Test against Calico
+`v.33.1`. Goldmane protobuf version
+now matches the version in tag
+`v3.33.0`, no changes from `v3.32.0`.
+
 ## [0.14.1] - 2026-08-07
 
 ### Changes
